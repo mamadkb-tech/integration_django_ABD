@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ equipement.designation }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header"><h1 class="h4 mb-0">{{ equipement.designation }}</h1></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Code d’inventaire</dt><dd class="col-sm-8">{{ equipement.code_inventaire }}</dd>
+                    <dt class="col-sm-4">Catégorie</dt><dd class="col-sm-8">{{ equipement.categorie }}</dd>
+                    <dt class="col-sm-4">Marque</dt><dd class="col-sm-8">{{ equipement.marque }}</dd>
+                    <dt class="col-sm-4">Date d’acquisition</dt><dd class="col-sm-8">{{ equipement.date_acquisition|date:"d/m/Y" }}</dd>
+                    <dt class="col-sm-4">État</dt><dd class="col-sm-8">{{ equipement.etat }}</dd>
+                    <dt class="col-sm-4">Salle / bureau</dt><dd class="col-sm-8">{{ equipement.salle }}</dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a class="btn btn-primary" href="{% url 'equipement_update' equipement.pk %}">Modifier</a>
+                <a class="btn btn-danger" href="{% url 'equipement_delete' equipement.pk %}">Supprimer</a>
+                <a class="btn btn-outline-secondary" href="{% url 'equipement_list' %}">Retour à la liste</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

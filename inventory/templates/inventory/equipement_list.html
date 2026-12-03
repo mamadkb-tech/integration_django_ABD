@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Équipements{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Liste des équipements</h1>
+    <a class="btn btn-primary" href="{% url 'equipement_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>
+</div>
+
+<form method="get" class="card card-body mb-4">
+    <div class="row g-2">
+        <div class="col-12 col-md-4">
+            <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Désignation ou code d’inventaire">
+        </div>
+        <div class="col-6 col-md-3">
+            <select name="categorie" class="form-select">
+                <option value="">Toutes les catégories</option>
+                {% for val, label in categories %}
+                    <option value="{{ val }}" {% if val == categorie %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <select name="etat" class="form-select">
+                <option value="">Tous les états</option>
+                {% for val, label in etats %}
+                    <option value="{{ val }}" {% if val == etat %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-fill">Filtrer</button>
+            <a href="{% url 'equipement_list' %}" class="btn btn-outline-secondary">Réinit.</a>
+        </div>
+    </div>
+</form>
+
+{% if equipements %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Code</th><th>Désignation</th><th>Catégorie</th><th>Marque</th>
+                <th>État</th><th>Salle</th><th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for e in equipements %}
+            <tr>
+                <td>{{ e.code_inventaire }}</td>
+                <td>{{ e.designation }}</td>
+                <td>{{ e.categorie }}</td>
+                <td>{{ e.marque }}</td>
+                <td>
+                    {% if e.etat == 'Disponible' %}<span class="badge bg-success">{{ e.etat }}</span>
+                    {% elif e.etat == 'En panne' %}<span class="badge bg-danger">{{ e.etat }}</span>
+                    {% else %}<span class="badge bg-warning text-dark">{{ e.etat }}</span>{% endif %}
+                </td>
+                <td>{{ e.salle }}</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-info" href="{% url 'equipement_detail' e.pk %}">Détails</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'equipement_update' e.pk %}">Modifier</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'equipement_delete' e.pk %}">Supprimer</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="text-muted">{{ equipements|length }} équipement(s) affiché(s).</p>
+{% else %}
+<div class="alert alert-info">Aucun équipement ne correspond à votre recherche.</div>
+{% endif %}
+{% endblock %}
